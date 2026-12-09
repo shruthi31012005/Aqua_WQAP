@@ -1,0 +1,7 @@
+{
+  "uploads_dir": "data/input_pdfs",
+  "true_pdf_dir": "data/valid_pdfs",
+  "false_pdf_dir": "data/false_pdfs",
+  "outputs_json_dir": "processed_data/json",
+  "process_array_path": "reports/pdf_metadata/ProcessedFileMetadata.xlsx"
+}

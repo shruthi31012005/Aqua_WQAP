@@ -1,0 +1,39 @@
+{
+  "window_title": "AquaWQAP - Smart Lab Report Management System",
+  "header_title": "📄 AquaWQAP | Smart Lab Report Management System",
+  "default_user": "LAB-TECH-01",
+  "colors": {
+    "bg": "#F8FAFC",
+    "header": "#FFFFFF",
+    "sidebar": "#F1F5F9",
+    "card": "#FFFFFF",
+    "border": "#E2E8F0",
+    "text": "#0F172A",
+    "muted": "#64748B",
+    "primary": "#0F172A",
+    "secondary": "#2563EB",
+    "success": "#10B981",
+    "warning": "#F59E0B",
+    "failure": "#EF4444"
+  },
+  "typography": {
+    "font_family": "Segoe UI",
+    "title_size": 16,
+    "subtitle_size": 13,
+    "label_size": 11,
+    "caption_size": 10,
+    "mono_family": "Consolas",
+    "mono_size": 11
+  },
+  "sidebar_items": [
+    {"name": "Dashboard", "icon": "📊"},
+    {"name": "Upload PDFs", "icon": "📤"},
+    {"name": "Validate Inputs", "icon": "🛡️"},
+    {"name": "Extract Data", "icon": "⚡"},
+    {"name": "Reports", "icon": "📥"},
+    {"name": "Analytics & Insights", "icon": "📈"},
+    {"name": "Parameters", "icon": "📋"},
+    {"name": "Settings", "icon": "⚙️"},
+    {"name": "Debug", "icon": "🛠️"}
+  ]
+}

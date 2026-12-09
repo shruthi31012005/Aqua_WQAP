@@ -1,0 +1,213 @@
+{
+  "parameters": [
+    "pH",
+    "TDS",
+    "Conductivity",
+    "Turbidity",
+    "Chloride",
+    "Fluoride",
+    "Nitrate",
+    "Sulphate",
+    "Iron",
+    "Calcium",
+    "Magnesium",
+    "Silica"
+  ],
+  "refresh_interval_sec": 5,
+  "sidebar": {
+    "brand": {
+      "name": "Aquashield AI",
+      "subtitle": "Enterprise Platform"
+    },
+    "folders": [
+      {
+        "icon": "fa-solid fa-house",
+        "name": "Dashboard",
+        "tab": "dashboard"
+      },
+      {
+        "children": [
+          {
+            "description": "Contains extracted physical, chemical and microbiological water quality parameters from processed laboratory reports.",
+            "file": "../reports/master_reports/MasterWaterQualityReport.xlsx",
+            "generated_on": "20-05-2026 14:35",
+            "icon": "fa-solid fa-file-invoice",
+            "id": "report-master",
+            "name": "Water Quality Analysis Report"
+          },
+          {
+            "description": "Contains PDF metadata, OCR details, validation results and document classification information.",
+            "file": "../reports/pdf_metadata/ProcessedPDFMetadata.xlsx",
+            "generated_on": "20-05-2026 14:35",
+            "icon": "fa-solid fa-file-shield",
+            "id": "report-validation",
+            "name": "PDF Validation Report"
+          }
+        ],
+        "icon": "fa-solid fa-folder",
+        "isFolder": true,
+        "name": "Reports"
+      },
+      {
+        "children": [
+          {
+            "config": "parameters",
+            "icon": "fa-solid fa-sliders",
+            "name": "Parameters",
+            "tab": "configs"
+          },
+          {
+            "config": "workflows",
+            "icon": "fa-solid fa-route",
+            "name": "Workflow",
+            "tab": "configs"
+          },
+          {
+            "config": "pipelines",
+            "icon": "fa-solid fa-gears",
+            "name": "Technologies",
+            "tab": "configs"
+          },
+          {
+            "config": "dashboard",
+            "icon": "fa-solid fa-circle-nodes",
+            "name": "General Settings",
+            "tab": "configs"
+          }
+        ],
+        "icon": "fa-solid fa-folder",
+        "isFolder": true,
+        "name": "Configurations"
+      },
+      {
+        "children": [
+          {
+            "config": "ocr_settings",
+            "icon": "fa-solid fa-eye",
+            "name": "OCR Engine",
+            "tab": "configs"
+          },
+          {
+            "config": "workflows",
+            "icon": "fa-solid fa-shield",
+            "name": "PDF Validation",
+            "tab": "configs"
+          },
+          {
+            "config": "labels",
+            "icon": "fa-solid fa-table",
+            "name": "Table Extraction",
+            "tab": "configs"
+          },
+          {
+            "config": "parameters",
+            "icon": "fa-solid fa-flask",
+            "name": "Parameter Extraction",
+            "tab": "configs"
+          }
+        ],
+        "icon": "fa-solid fa-folder",
+        "isFolder": true,
+        "name": "Modules"
+      },
+      {
+        "children": [
+          {
+            "icon": "fa-solid fa-users",
+            "name": "Users",
+            "tab": "users"
+          },
+          {
+            "icon": "fa-solid fa-terminal",
+            "name": "Activity Logs",
+            "tab": "terminal"
+          },
+          {
+            "icon": "fa-solid fa-circle-info",
+            "name": "About",
+            "tab": "about"
+          }
+        ],
+        "icon": "fa-solid fa-folder",
+        "isFolder": true,
+        "name": "System"
+      }
+    ]
+  },
+  "stats_cards": [
+    {
+      "color": "primary",
+      "icon": "fa-solid fa-file-pdf",
+      "id": "stat-raw-pdfs",
+      "subtext": "+12 new",
+      "title": "Total PDFs Processed",
+      "trend_color": "success",
+      "trend_direction": "up",
+      "value": "0"
+    },
+    {
+      "color": "secondary",
+      "icon": "fa-solid fa-print",
+      "id": "stat-scanned-pdfs",
+      "subtext": "56.25%",
+      "title": "Printed PDFs",
+      "trend_color": "secondary",
+      "trend_direction": "neutral",
+      "value": 10
+    },
+    {
+      "color": "success",
+      "icon": "fa-solid fa-laptop-code",
+      "id": "stat-digital-pdfs",
+      "subtext": "43.75%",
+      "title": "Saved PDFs",
+      "trend_color": "info",
+      "trend_direction": "neutral",
+      "value": 12
+    },
+    {
+      "color": "warning",
+      "icon": "fa-solid fa-circle-check",
+      "id": "stat-success-rate",
+      "subtext": "+2.3%",
+      "title": "Success Rate",
+      "trend_color": "success",
+      "trend_direction": "up",
+      "value": "73.33%"
+    }
+  ],
+  "theme": "light",
+  "title": "Water Quality Report Analysis System",
+  "workflow_steps": [
+    {
+      "icon": "fa-solid fa-cloud-arrow-up",
+      "name": "PDF Upload",
+      "step": 1
+    },
+    {
+      "icon": "fa-solid fa-shield-halved",
+      "name": "Validation",
+      "step": 2
+    },
+    {
+      "icon": "fa-solid fa-crop-simple",
+      "name": "OCR Processing",
+      "step": 3
+    },
+    {
+      "icon": "fa-solid fa-table",
+      "name": "Table Extraction",
+      "step": 4
+    },
+    {
+      "icon": "fa-solid fa-flask",
+      "name": "Parameter Extraction",
+      "step": 5
+    },
+    {
+      "icon": "fa-solid fa-file-excel",
+      "name": "Report Generation",
+      "step": 6
+    }
+  ]
+}

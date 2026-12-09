@@ -1,0 +1,43 @@
+{
+  "physical_parameters": [
+    "apparent colour",
+    "colour hazen units",
+    "odour",
+    "turbidity",
+    "ph",
+    "electrical conductivity",
+    "total dissolved solids",
+    "total suspended solids"
+  ],
+  "chemical_parameters": [
+    "total alkalinity",
+    "total hardness",
+    "calcium",
+    "magnesium",
+    "ammonical nitrogen",
+    "total chlorine",
+    "nitrate",
+    "nitrite",
+    "chloride",
+    "fluoride",
+    "sulphate",
+    "iron",
+    "manganese",
+    "sodium",
+    "sodium adsorption ratio",
+    "potassium",
+    "phosphates",
+    "total oil and grease",
+    "silica",
+    "p-alkalinity",
+    "boron",
+    "mfc total coliforms",
+    "esa total coliforms",
+    "mfc e coli",
+    "esa e coli",
+    "aerobic microbial count",
+    "thermotolerant coliforms",
+    "bacterial endotoxin test",
+    "bacterial endotoxin"
+  ]
+}

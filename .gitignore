@@ -1,0 +1,69 @@
+# ==============================================================================
+# AquaWQAP - Git Ignore Rules
+# ==============================================================================
+
+# --- Virtual Environments & Python Caches ---
+venv310/
+venv/
+.venv/
+env/
+ENV/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# --- Build & Distribution Artifacts ---
+dist/
+build/
+*.exe
+*.dll
+*.msi
+
+# --- Bundled External Tools & OCR / ML Models ---
+tesseract/
+poppler/
+ocr_models/
+models/
+
+# --- Local Database & Private / Sample Laboratory Data ---
+data/
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+*.db-wal
+*.db-shm
+
+# --- Generated Runtime Intermediates, Analytics Outputs & Reports ---
+processed_data/
+outputs/
+reports/
+
+# --- Scratch, Temporary, Backup & Log Files ---
+scratch/
+New folder/
+*.log
+*.tmp
+*.bak
+*.swp
+~$*
+
+# --- Environment Variables, Credentials & Secrets ---
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+*credentials*.json
+*secret*
+
+# --- IDE & OS Specific Files ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

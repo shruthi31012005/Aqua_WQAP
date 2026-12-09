@@ -1,0 +1,220 @@
+{
+  "enable_statistics": true,
+  "enable_trends": true,
+  "enable_compliance": true,
+  "enable_correlation": true,
+  "enable_insights": true,
+  "enable_parameter_rankings": true,
+  "export_png": true,
+  "export_pdf": true,
+  "correlation_thresholds": {
+    "strong_positive": 0.7,
+    "moderate_positive": 0.5,
+    "strong_negative": -0.7,
+    "moderate_negative": -0.5
+  },
+  "water_quality_score_weights": {
+    "ph": 0.20,
+    "total dissolved solids": 0.20,
+    "total hardness": 0.15,
+    "chloride": 0.15,
+    "fluoride": 0.15,
+    "sulphate": 0.15
+  },
+  "bis_standards": {
+    "ph": {
+      "acceptable_min": 6.5,
+      "acceptable_max": 8.5,
+      "permissible_min": 6.5,
+      "permissible_max": 8.5,
+      "unit": ""
+    },
+    "turbidity": {
+      "acceptable_max": 1.0,
+      "permissible_max": 5.0,
+      "unit": "NTU"
+    },
+    "total dissolved solids": {
+      "acceptable_max": 500.0,
+      "permissible_max": 2000.0,
+      "unit": "mg/L"
+    },
+    "total hardness": {
+      "acceptable_max": 200.0,
+      "permissible_max": 600.0,
+      "unit": "mg/L"
+    },
+    "calcium": {
+      "acceptable_max": 75.0,
+      "permissible_max": 200.0,
+      "unit": "mg/L"
+    },
+    "magnesium": {
+      "acceptable_max": 30.0,
+      "permissible_max": 100.0,
+      "unit": "mg/L"
+    },
+    "chloride": {
+      "acceptable_max": 250.0,
+      "permissible_max": 1000.0,
+      "unit": "mg/L"
+    },
+    "fluoride": {
+      "acceptable_max": 1.0,
+      "permissible_max": 1.5,
+      "unit": "mg/L"
+    },
+    "sulphate": {
+      "acceptable_max": 200.0,
+      "permissible_max": 400.0,
+      "unit": "mg/L"
+    },
+    "iron": {
+      "acceptable_max": 0.3,
+      "permissible_max": 0.3,
+      "unit": "mg/L"
+    },
+    "nitrate": {
+      "acceptable_max": 45.0,
+      "permissible_max": 45.0,
+      "unit": "mg/L"
+    },
+    "nitrite": {
+      "acceptable_max": 3.0,
+      "permissible_max": 3.0,
+      "unit": "mg/L"
+    },
+    "manganese": {
+      "acceptable_max": 0.1,
+      "permissible_max": 0.3,
+      "unit": "mg/L"
+    },
+    "sodium": {
+      "acceptable_max": 200.0,
+      "permissible_max": 200.0,
+      "unit": "mg/L"
+    },
+    "potassium": {
+      "acceptable_max": 12.0,
+      "permissible_max": 12.0,
+      "unit": "mg/L"
+    },
+    "mfc total coliforms": {
+      "acceptable_max": 0.0,
+      "permissible_max": 0.0,
+      "unit": "CFU/100mL"
+    },
+    "esa total coliforms": {
+      "acceptable_max": 0.0,
+      "permissible_max": 0.0,
+      "unit": "CFU/100mL"
+    },
+    "mfc e coli": {
+      "acceptable_max": 0.0,
+      "permissible_max": 0.0,
+      "unit": "CFU/100mL"
+    },
+    "esa e coli": {
+      "acceptable_max": 0.0,
+      "permissible_max": 0.0,
+      "unit": "CFU/100mL"
+    }
+  },
+  "contamination_sources": {
+    "ph": {
+      "source": "Acid rain, industrial chemical discharge, or mineral dissolution",
+      "cause": "Excessive carbon dioxide absorption, chemical spill, or acidic geological formations",
+      "recommendation": "Use a neutralizing filter containing calcite or corundum to raise pH, or an acid injection system to lower it."
+    },
+    "turbidity": {
+      "source": "Soil erosion, organic particles, clay suspension, or municipal runoff",
+      "cause": "Silt and clay washouts, algal growth, or high-flow disturbance of aquifer sediment",
+      "recommendation": "Install a sediment pre-filter (5-micron rating) or a coagulation-filtration system to remove suspended solids."
+    },
+    "total dissolved solids": {
+      "source": "Mineral-rich groundwater aquifers, agricultural runoff, or industrial wastewater",
+      "cause": "Leaching of highly soluble mineral salts (carbonates, chlorides, sulfates) from soil",
+      "recommendation": "Install a high-efficiency Reverse Osmosis (RO) system or a water distiller to reduce total dissolved solids."
+    },
+    "total hardness": {
+      "source": "Natural geochemical limestone weathering or gypsum aquifer deposits",
+      "cause": "High concentrations of dissolved calcium and magnesium ions",
+      "recommendation": "Install an ion-exchange water softener utilizing resin beads to swap calcium/magnesium with sodium ions."
+    },
+    "calcium": {
+      "source": "Natural geologic limestone, dolomite formations, or mineral aquifers",
+      "cause": "Geological dissolution of calcium carbonate minerals in aquifer rocks",
+      "recommendation": "Utilize a sodium-based ion exchange water softener to reduce hardness and scale deposits."
+    },
+    "magnesium": {
+      "source": "Dolomite rock formations or natural mineral-rich soil weathering",
+      "cause": "Leaching of magnesium carbonate minerals into deep groundwater sources",
+      "recommendation": "Install a water softener or apply lime-soda softening to reduce magnesium scale."
+    },
+    "chloride": {
+      "source": "Agricultural fertilizer runoff, saltwater intrusion, or sewage contamination",
+      "cause": "Infiltration of industrial effluents, road salts, or septic tank drainage",
+      "recommendation": "Install a reverse osmosis system or an anion-exchange demineralizer to remove chloride ions."
+    },
+    "fluoride": {
+      "source": "Natural geological weathering of fluoride-rich rock beds (fluorite, apatite)",
+      "cause": "Leaching of fluoride minerals into deep groundwater reservoirs",
+      "recommendation": "Install an activated alumina filter or a reverse osmosis system to defluoridate water."
+    },
+    "sulphate": {
+      "source": "Natural gypsum soil beds, mining effluents, or industrial wastewater",
+      "cause": "Geological weathering of sulfate minerals or industrial atmospheric fallout",
+      "recommendation": "Use reverse osmosis, distillation, or an anion-exchange treatment system to remove sulfates."
+    },
+    "iron": {
+      "source": "Corrosion of iron/steel plumbing or geochemical iron ore deposits",
+      "cause": "Anaerobic groundwater dissolving iron minerals from bedrock",
+      "recommendation": "Use an iron removal filter (aeration followed by catalytic carbon filtration) or greensand filter."
+    },
+    "nitrate": {
+      "source": "Agricultural fertilizers, animal feedlot runoff, or septic tank leakage",
+      "cause": "Infiltration of nitrogenous waste and fertilizer leaching into shallow water tables",
+      "recommendation": "Use a specialized strong-base anion exchange system or reverse osmosis to remove nitrates."
+    },
+    "nitrite": {
+      "source": "Organic waste decomposition, sewage effluent, or fertilizer contamination",
+      "cause": "Bacterial nitrification of ammonium in soil or wastewater infiltration",
+      "recommendation": "Oxidize nitrites to nitrates using chlorination, then filter, or use reverse osmosis."
+    },
+    "manganese": {
+      "source": "Natural geologic rock deposits or industrial metallurgical wastewater",
+      "cause": "Dissolution of manganese oxide minerals under low-oxygen groundwater conditions",
+      "recommendation": "Install a catalytic carbon filter or use greensand filtration with potassium permanganate oxidation."
+    },
+    "sodium": {
+      "source": "Saltwater intrusion in coastal aquifers or wastewater from water softeners",
+      "cause": "Leaching of sodium chloride from road salts or industrial discharges",
+      "recommendation": "Utilize reverse osmosis or distillation to reduce sodium levels for sodium-restricted diets."
+    },
+    "potassium": {
+      "source": "Agricultural fertilizers, organic wastewater, or weathering of potash feldspar",
+      "cause": "Leaching of potash fertilizer minerals or agricultural soil runoff",
+      "recommendation": "Employ strong-acid cation exchange resin or reverse osmosis to remove excess potassium."
+    },
+    "mfc total coliforms": {
+      "source": "Fecal waste contamination, agricultural manure runoff, or sewage leakage",
+      "cause": "Infiltration of pathogen-rich surface water or septic tank breach into drinking supply",
+      "recommendation": "Implement immediate continuous disinfection via chlorination, UV sterilization, or boiling."
+    },
+    "esa total coliforms": {
+      "source": "Fecal waste contamination, agricultural manure runoff, or sewage leakage",
+      "cause": "Infiltration of pathogen-rich surface water or septic tank breach into drinking supply",
+      "recommendation": "Implement immediate continuous disinfection via chlorination, UV sterilization, or boiling."
+    },
+    "mfc e coli": {
+      "source": "Direct fecal contamination from warm-blooded animals, sewage, or manure",
+      "cause": "Critical sewer line breach, animal waste runoff, or failed sanitation barriers",
+      "recommendation": "CRITICAL: Stop consumption immediately! Perform shock chlorination and install a certified UV sterilizer."
+    },
+    "esa e coli": {
+      "source": "Direct fecal contamination from warm-blooded animals, sewage, or manure",
+      "cause": "Critical sewer line breach, animal waste runoff, or failed sanitation barriers",
+      "recommendation": "CRITICAL: Stop consumption immediately! Perform shock chlorination and install a certified UV sterilizer."
+    }
+  }
+}

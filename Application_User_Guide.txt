@@ -1,0 +1,543 @@
+======================================================================================= AQUAWQAP: LABORATORY APPLICATION USER GUIDE
+=======================================================================================
+Welcome to AquaWQAP, the Water Quality Analysis Laboratory Platform. This guide provides lab operators and administrators with complete instructions on how to startup, operate, maintain, and configure the application.
+
+
+AquaWQAP DISTRIBUTION DIRECTORY STRUCTURE
+
+When running or copying the AquaWQAP folder, understand the purpose of each item:
+
+1. AquaWQAP.exe (Main Executable)
+-	Importance: High. The application launcher. Double-click this executable to start AquaWQAP.
+
+2. _internal/ (System Libraries & Dependencies)
+-	Importance: Critical. Contains the embedded Python runtime, DLLs, compiled packages, and internal application libraries. Do not modify or delete files in this folder.
+
+3. configs/ (Configuration files)
+-	Importance: Important. Contains JSON settings for paths, UI, report templates, and processing options.
+
+4. ocr_models/ (Offline AI model weights)
+-	Importance: Required for scanned PDF processing. Contains local OCR detection and recognition model weights.
+
+5. tesseract/ (Tesseract OCR engine)
+-	Importance: Required. Contains the bundled Tesseract OCR executable and language data files. Enables text extraction from scanned documents without external dependencies.
+
+6. poppler/ (PDF utilities)
+-	Importance: Required. Contains the bundled Poppler library for PDF-to-image conversion. Enables rasterization of PDF pages for OCR processing.
+
+7. templates/ (Report templates)
+-	Importance: Important. Contains Excel and formatting templates used for generating output reports and custom parameter sheets.
+
+8. assets/ (UI and media files)
+-	Importance: Important. Contains images, icons, and other resources used by the application interface.
+
+9. models/ (Trained model files)
+-	Importance: Important. Contains pre-trained machine learning models for data extraction and validation tasks.
+
+10. data/ (PDF vaults and database)
+-	Importance: Vital for data integrity. Contains:
+*	`WQAP_database.db` (SQLite database storing audit trails, logs, and metadata)
+*	`input_pdfs/` (Uploaded PDFs waiting for validation)
+*	`valid_pdfs/` (Approved PDFs routed into saved and scanned categories)
+*	`false_pdfs/` (Rejected or unsupported PDFs)
+*	`duplicate_pdfs/` (Detected duplicate uploads)
+
+11. reports/ (Excel reports and audit sheets)
+-	Importance: Stores generated outputs including master reports, validation reports, performance logs, and custom report spreadsheets.
+
+12. processed_data/ (Temporary workspace cache)
+-	Importance: Used for runtime intermediate files such as page images, OCR JSON, parsed table data, and debug logs. This folder can be cleaned between runs.
+
+
+
+APPLICATION STARTUP & SECURITY
+
+
+AquaWQAP is built strictly for native Microsoft Windows environments. Operating System Validation
+-	The platform will verify your operating system before launching.
+-	Allowed platforms: Windows 10, Windows 11, Windows Server.
+-	If launched on macOS, Linux, ChromeOS, or any other OS, startup will abort and and dose not display any warning error.
+
+
+Quick Start Guide
+
+
+The pendrive has the AquaWQAP folder extract it in C:/ drive or in a separate drive which is convenient for you.
+After extracting the pdf, it will look like this: AquaWQAP/
+├── _internal/ (System Libraries & Dependencies)
+├── configs/ (Configuration pdfs)
+├── ocr_models/ (Ofline AI Model weights)
+├── data/ (WQAP Database & PDF Vaults)
+├── reports/ (Excel Reports & Audit Sheets)
+└── processed_data/ (Temporary workspace cache) AquaWQAP.exe (Main Executable)
+Step 1: Open Application
+-	Go to `AquaWQAP/` and double-click `AquaWQAP.exe`.
+-	Wait for the **Dashboard** page to load.
+
+
+
+Dashboard Screen Purpose:
+-	Provides a quick overview of system activity and processing statistics. What You Will See:
+ 
+Dashboard Statistics:
+|_Operational Metrics
+|	|_ Digital PDF Count
+-	|	|_Scanned PDF Count
+|	|_False PDF Count
+|	|_Success Rate
+|
+|_Processing Metrics
+|	|_Total Ingested Count
+|	|_Processed Count
+|	|_Successful Count
+|	|_Failed Count
+|	|_Skipped Count
+|
+|_Recent Processing Run Histroy
+|	|_Pdf Name
+|	|_Type
+|	|_Size
+|	|_Pipeline
+|	|_Status
+|	|_Sample ID
+|	|_Processed At
+|
+|_Notification Bell Badge: Review Notifications
+-	Click **Notifications** in the navigation panel (or click the Notification Bell at the top-right).
+-	View log entries for Success, Warnings (e.g. Duplicate Pdf warnings), and Error alerts.
+
+
+Step 2: Upload PDFs
+-	Click **Upload PDFs** in the navigation panel.
+-	Click the **Browse & Upload PDF Pdfs** button. (Top Right corner in the blue colored button section)
+-	Select one or more water quality report PDFs, then click Open.
+-	A popup will confirm: `Successfully loaded X PDFs into the Ingestion Queue.Proceed to Validate Inputs to run classification.`
+ 
+-	Click OK
+-	All the Uploaded Pdfs will be shown in the Ingestion Queue(Awaiting Vaildation & Classification) box
+|_Pdf Name
+|_Size(MB)
+|_Status (Awaiting Validation)
+-	Go to **Validate Inputs** next.
+
+
+
+
+Step 3: Validate Inputs
+-	Click **Validate Inputs** in the navigation panel.
+-	Click the **Run PDF Validation** button.(Top Right corner in the blue colored section)
+-	Wait for classification to finish. A popup will display:
+`Validation finished! Approved: X,
+Rejected: Y, Duplicates: Z.
+Would you like to open the PDF Validation Excel report now?`
+-	Click "Yes" to view the Excel Now OR "NO" to skip opening the report.
+(Or click **#ç ¡/ Open Validation Excel** to view the `ProcessedPdfMetadata.xlsx`)
+-	If a warning like 'Validation Excel report has not been generated yet, Please run the PDF validation first. It might be a mismatch in pdf names between the folder and the Excel sheet. (You can regenerate in the Download Output page in the recovery section just click ok and go to next step if the excel report is not the primary requirement concern.)
+-	Inside the PDF Validation Report (Classification Status)
+|_Pdf Name
+|_Classification (Digital/Scanned/Invalid-False)
+|_Processing State (Approved - Awaiting Extraction/Rejected - Incompatible PDF)
+
+
+-Go to **Extract Data** next.
+
+
+Step 4: Extract Data
+-	Click **Extract Data** in the navigation panel.
+ 
+The first Section box shows the average estimated time for processing the pdfs , So that the user can select the pipeline modes accordingly:
+Digital PDFs Queue - total pdfs - estimated time
+Scanned PDFs Queue - total pdfs - estimated time Total Ingestion Batch - total pdfs - estimated time
+
+-	Under **Batch Ingestion Settings**, select your mode:
+-	**Run Digital Pdfs Only** (Faster extraction process)
+-	**Run Scanned Pdfs Only** (Slow extraction process,Takes more time for single pdf approx 5+ minutes(1 pdf))
+-	**Run All Awaiting Pdfs** (Processes both types)
+-	**Custom Pdf Checkbox Selection** (Let's you manually check/uncheck items in **¯–  ,|⬛−  Selectable Ingestion Queue**)
+-	Click **▶ Start Extraction** to begin. The extraction process for the selected batch mode starts.
+*	*Note on Batching:* By default, the batch size limit is set to 10 pdfs. After completing the extraction of 1 batch, simply click **▶ Start Extraction** again to process subsequent batches.
+-	Use **⏸ Pause Batch**, **⏯ Resume Batch**, **■ Stop Batch**, or **⬛’  Restart Batch** to control execution.
+*	*Note on Stopping:* When you click **■ Stop Batch**, a message box will notify you that any active pdfs currently being processed (e.g. "X pdfs are already in processing") will complete their extraction first before the batch halts.
+-	If some pdfs failed, click **⬛³– Retry Failed Pdfs** to requeue them.
+-	User can check the extraction process in the 3rd box section which shows the following:
+|_ Batch ID
+|_ Batch extraction Status (Running/Paused/Stopped)
+|_ Total Pdfs
+|_ Success - Pdf Extraction Success count
+|_ Failed - Pdf Extraction Failed count
+|_ Skipped - Pdf Extraction Skipped count
+|_ Current Pdfs (displays a dynamic list of concurrent pdfs actively processing in parallel)
+|_ Remaining time
+|_ percentage of the extraction process
+
+
+-After the Batch Extraction is complete, A pop up message: Manual Batch extraction completed. Click OK. all the pdfs are removed from the selectable ingestion queue
+ 
+-	WQAP batch processing summary Dialog box opens in which the Report Generation Summary is mentioned Generated Successfully: Process Array, Master Report, Pdf Performance Report, Batch Performance Report Failed: if any of the report is failed in generating it will appear here.
+Batch Timing Statistics: Batch duration and Average pdf time Data Integrity Status: extraction completed/incomplete
+(NOTE 1 : Please dont get confused with the error popup or the failure count , If any errors notifications like duplicate pdfs or processing report failed error, the error popup for each pdf will be generated please click ok for each error and proceed to download the excel reports)
+(Note 2: If Failed to generate the reports we can regenerate it in the recovery section in the download output page.)
+
+
+Step 5: Download Output
+-	Click **Download Output** in the navigation panel.
+-	Find your report under
+|_Standart Consolidated WQAP Excel Reports
+|_Water Quality Master Report
+|_PDF Validation & Classification Report
+|_Pdf Processing Performance Report
+|_Batch Processing Performance Report
+|_Custom Parameter Report(can custom the excel in Parameter page)(specifically compiled spreadsheets based on your selected parameters)
+|_Report Recovery Center (regenerate the excel reports if the Water Quality Master Report or/and PDF Validation & Classification Report is/are missing)
+|_Performance Recovery Center(regenerate the excel reports if the Pdf Processing Performance Report or/and Batch Processing Performance Report is/are missing)
+|_Extracted Individual PDF Output Folders(JSON & CSV Data ) (each pdf pdf's json pdfs so check if the values are extracted correctly from the pdf pdfs.(not necessary for users mainly for debuggers and developers.))
+
+
+-	Click **.çv† Export Pdf** to save a copy elsewhere, or **J) Open Folder** to open the local folder.
+
+
+
+
+Step 6: Generate Custom Parameter Reports
+-	Click **Parameters** in the navigation panel.
+ 
+-	Select the custom Report Types (Test package code) and the parameters for the custom Excel report as per the user selection without disturbing the main Excel report.
+
+
+Features:
+-	**Clean Scrollable Report Types Panel**:
+-	Report types are displayed in a clean, vertical single-column list to prevent off-screen horizontal cut-offs.
+-	Very long report type names (e.g. pool water bacteriological monitoring descriptions) are automatically truncated with a trailing `...` in the UI checkbox label to preserve layout symmetry.
+-	You can search/filter report types by code or description in the "Search Report Type:" entry.
+-	Use the "Select All Report Types" checkbox to quickly select or clear all currently visible report types.
+-	**Dynamic Parameter Filtering**:
+-	Selecting a single Report Type (e.g. GPT) automatically filters the parameters list to display only fields that contain data for that report type. Empty/unused parameters are hidden to simplify selection.
+-	Selecting multiple Report Types shows the union of all active parameters across those types.
+-	If no report types are checked, the page defaults to showing all available parameters from the Master Report Template.
+-	Standard metadata fields under **Report Details** are always visible.
+-	Check the Parameters you want (pH, Colour, Iron, E.coli, etc.).
+-	Click the **ç/¡ # Compile Styled Custom Excel Report** button to save the custom parameter Excel sheet. All custom reports are saved to the `reports/custom_reports/` directory.
+
+
+
+
+Step 7: Settings (mainly for the admins and not recommended for users.)
+-	View license information, Device Name, Device ID, and adjust OCR settings (confidence thresholds, detection boxes). for more detailed information settings explanation guide is placed in settings page. Please review the guide.
+
+
+Step 8:Debug (mainly for the admins for error debugging and not recommended for users.)
+-	Open the configuration editor, trace application logs, database tables, and view technical environment variables.
+ 
+Complete User Workflow
+
+
+START
+│
+▼
+Dashboard
+│
+▼
+Upload PDFs
+│
+▼
+Validate Inputs
+│
+▼
+Extract Data
+│
+▼
+Download Output
+│
+▼
+Parameters
+│
+▼
+Finish
+
+
+Where Are My Outputs?
+Output Pdf / Type	Default Local Directory
+
+
+Raw PDF Ingestion Queue  : data/input_pdfs/
+•	Temporary storage location for all newly uploaded PDFs before validation.
+Valid PDF Vault : data/valid_pdfs/
+•	Stores all approved PDFs that successfully pass validation.
+Saved PDF Repository : data/valid_pdfs/saved_as_pdfs/
+•	Contains approved Saved/Digital PDFs for direct text extraction.
+Printed PDF Repository : data/valid_pdfs/print_to_pdfs/
+•	Contains approved Printed/Scanned PDFs requiring OCR processing.
+False PDF Vault : data/false_pdfs/
+•	Stores rejected or unsupported PDFs that fail validation.
+Duplicate PDFs Vault : data/duplicate_pdfs/
+•	Stores PDFs identified as duplicates of previously processed reports.
+Partial Updates Vault : data/duplicate_pdfs/partial_updates/
+•	Stores reports containing updates to previously processed samples.
+Processed Data Folder: processed_data/
+•	Contains all intermediate extraction outputs, OCR results, debug files, logs, and temporary processing artifacts generated during PDF processing.
+Images Folder: processed_data/images/
+•	Stores page-by-page images generated from scanned PDFs before OCR processing.
+Preprocessed Folder: processed_data/preprocessed/
+•	Stores enhanced images after image cleaning, scaling, rotation correction, and preprocessing for OCR accuracy.
+Tables Folder: processed_data/tables/
+•	Stores detected table images and table OCR outputs extracted from PDF reports.
+Table Image Files: processed_data/tables//page_X_table_Y.png
+•	Cropped table regions detected from report pages.
+Table OCR Files: processed_data/tables//page_X_table_Y_ocr.json
+•	OCR results extracted from individual detected tables.
+JSON Folder: processed_data/json/
+•	Stores all extracted data, metadata, and processing outputs in JSON format.
+Report Metadata: processed_data/json//report_metadata.json
+•	Contains extracted report metadata such as Sample ID, Report Number, dates, times, temperatures, and file information.
+Parameter Data: processed_data/json//parameter_data.json
+•	Contains extracted laboratory parameter values and test results.
+Extracted Text: processed_data/json//extracted_text.json
+•	Contains raw text extracted from the PDF.
+Extracted Tables: processed_data/json//extracted_tables.json
+•	Contains structured table data extracted from report tables.
+OCR Results: processed_data/json//ocr_results.json
+•	Contains OCR text output generated from scanned PDFs.
+Consolidated Report: processed_data/json//consolidated_report.json
+•	Final combined JSON containing metadata, report details, and extracted parameter values.
+Processing Debug Log: processed_data/json//processing_debug_log.json
+•	Detailed debugging information generated during PDF processing.
+Process Array: processed_data/json/process_array.json
+•	Complete processing audit trail containing batch activities and workflow events.
+Garbage Collection Folder: processed_data/garbage_collection/
+•	Temporary storage for processing artifacts that may be cleaned up after successful extraction.
+Logs Folder: processed_data/logs/
+•	Stores application and processing log files.Contains detailed runtime logs, warnings, errors, and exception traces. Records processing failures, exceptions, and troubleshooting information.
+Custom Parameter Reports: reports/custom_reports/
+•	User-generated reports based on selected report types and parameters.
+Master Report (Consolidated) : reports/master_reports/MasterWaterQualityReport.xlsx
+•	Main consolidated report containing all extracted report data and parameter values.
+Verified PDF Metadata Reports: reports/pdf_metadata/validation_metadata/
+•	Batch-wise metadata reports generated after PDF validation.
+Processed Pdf Metadata Reports : reports/pdf_metadata/processed_pdf_metadata/
+•	Batch-wise metadata reports generated after data extraction.
+PDF Metadata Report (Consolidated History) : reports/pdf_metadata/ProcessedPdfMetadata_Master.xlsx
+•	Consolidated repository of PDF metadata and processing information.
+Pdf Performance Log : reports/performance/pdf_processing/pdf_processing_report.xlsx
+•	Pdf-level processing statistics and performance metrics.
+Batch Performance Log : reports/performance/batch_processing/batch_processing_report.xlsx
+•	Batch-level processing statistics and throughput metrics.
+
+________________________________________
+Output Pdfs & Folder Structure
+After validation and extraction are completed, WQAP automatically generates reports, metadata pdfs, performance logs, and extracted JSON outputs. These pdfs are stored in the following locations.
+Reports Folder
+1. Master Water Quality Report
+Location
+reports/master_reports/MasterWaterQualityReport.xlsx
+Purpose
+•	Main consolidated Excel report.
+•	Contains all extracted report data.
+•	Includes report details, sample information, metadata, temperatures, and parameter values.
+•	This is the primary output used by laboratory users.
+________________________________________
+2. PDF Metadata Reports
+Location
+reports/pdf_metadata/
+Pdfs
+Master Metadata Report
+reports/pdf_metadata/ProcessedPdfMetadata.xlsx
+Contains consolidated metadata for all processed PDFs.
+________________________________________
+Validation Metadata Reports
+reports/pdf_metadata/validation_metadata/
+Example:
+verified_pdf_metadata_IBWQAP-08062026H002956.xlsx
+Generated immediately after the Validate Inputs step.
+Contains:
+•	PDF Name
+•	Classification Status
+•	Digital / Printed Type
+•	Validation Results
+•	Pdf Information
+•	Approval Status
+________________________________________
+Processed Pdf Metadata Reports
+reports/pdf_metadata/processed_pdf_metadata/
+Example:
+processed_pdf_metadata_IBWQAP-08062026H003003.xlsx
+Generated after successful data extraction.
+Contains:
+•	PDF Metadata
+•	Sample Information
+•	Collection Details
+•	Temperature Information
+•	Extraction Results
+•	Processing Statistics
+________________________________________
+3. Performance Reports
+PDF Processing Performance
+Location
+reports/performance/pdf_processing/
+Pdfs:
+pdf_processing_report.xlsx
+pdf_processing_report.json
+Contains:
+•	PDF Processing Times
+•	OCR Processing Times
+•	Extraction Times
+•	Success / Failure Statistics
+•	Pdf Processing Metrics
+________________________________________
+Batch Processing Performance
+Location
+reports/performance/batch_processing/
+Pdfs:
+batch_processing_report.xlsx
+batch_processing_report.json
+Contains:
+•	Batch IDs
+•	Batch Duration
+•	Success Counts
+•	Failure Counts
+•	Skipped Counts
+•	Processing Statistics
+•	Throughput Metrics
+________________________________________
+4. Custom Parameter Reports
+Location
+reports/custom_reports/
+Contains user-generated custom reports created from the Parameters page.
+________________________________________
+Processed Data Folder
+The processed_data folder stores extraction outputs and debugging information.
+________________________________________
+1. Individual PDF JSON Outputs
+Location
+processed_data/json/
+Each processed PDF receives its own folder.
+Example:
+processed_data/json/2026-06-03CB04417IRGWRpt/
+Contains:
+extracted_text.json
+Raw text extracted from the PDF.
+extracted_tables.json
+Extracted table structures detected from the report.
+parameter_data.json
+Structured laboratory parameter values.
+report_metadata.json
+Extracted metadata such as:
+•	Sample ID
+•	Report Number
+•	Collection Date
+•	Received Date
+•	Temperatures
+•	Pdf Details
+consolidated_report.json
+Combined extraction output containing all report information in a single pdf.
+________________________________________
+2. Process Array
+Location
+processed_data/json/process_array.json
+Contains:
+•	Batch processing history
+•	Processing events
+•	Pdf status tracking
+•	Audit trail information
+________________________________________
+3. Validation Status Report
+Location
+processed_data/json/validation_report_status.json
+Contains:
+•	Validation outcomes
+•	Classification information
+•	Approved / Rejected status details
+________________________________________
+4. Processing Logs
+Location
+processed_data/logs/processing_logs/
+Example:
+errors_20260608.log
+Contains:
+•	System errors
+•	Exception traces
+•	Debug information
+•	Processing failures
+These pdfs are mainly intended for administrators, developers, and troubleshooting activities.
+
+
+DUPLICATE & PARTIAL UPDATE DETECTION
+
+
+To prevent data contamination, the application has built-in mechanisms to detect existing records and duplicate pdfs:
+
+1 Exact Duplicate (SHA-256 Hash Match)
+-	If an uploaded pdf's content signature matches a successfully processed pdf:
+*	Ingestion is skipped.
+*	The PDF is automatically moved to the "data/duplicate_pdfs/" directory.
+*	A "Duplicate Pdf Detected" warning and confirmation popup are displayed.
+
+
+2 Partial Update (Metadata Match with New/Modified Parameters)
+-	If an uploaded pdf has the same Sample ID and Report Number but contains additional or updated parameters:
+*	The system processes only the new/modified parameters (incremental update).
+*	The PDF is moved to the "data/duplicate_pdfs/partial_updates/" directory.
+*	A "Partial Update Detected" warning is logged.
+
+
+MAINTENANCE & CLEANUP
+
+
+To free up local storage space on your workstation:
+1 Safe Folders to Clean
+-	processed_data/images/ (Contains rasterized page images)
+-	processed_data/preprocessed/ (Contains scaled/binarized images)
+-	processed_data/garbage_collection/ (Contains temporary extraction results)
+-	processed_data/logs/processing_logs/ (Contains old batch logs)
+ 
+2 Folders/Pdfs NEVER to Delete
+-	AquaWQAP.exe & _internal/ (Core application logic and Python runtimes)
+-	configs/ (Configuration schemas and UI theme settings)
+-	data/ (Workstation SQLite database and PDF vaults)
+-	reports/ (Historical compiled master spreadsheets and performance audits)
+-	ocr_models/ (Local ofline OCR intelligence models)
+
+
+
+
+COMMON SYSTEM ALERTS, DIALOGS & ERROR CODES
+
+
+This section explains common warning messages, batch summaries, and system alert windows that you will see during laboratory operations.
+
+
+1 WQAP Batch Processing Summary (Report Generation Summary Dialog)
+-	Screen Type: Summary Dashboard Modal (automatically pops up at the end of a batch extraction).
+-	What it means: Displays a list of Excel spreadsheets that were generated or failed during the run.
+-	Meaning of "Generated Successfully":
+*	Process Array: The WQAP audit trail spreadsheet has been generated successfully.
+*	Pdf Performance Report & Batch Performance Report: The analytical speed sheets have been created.
+-	Meaning of "Failed" (e.g. Master Report, Validation Report):
+*	Cause: This happens when the workbook (e.g. `MasterWaterQualityReport.xlsx`) is currently open in Microsoft Excel on your computer, blocking the WQAP from overwriting it.
+*	Action: Close the workbook in Excel, go to the "Download Output" page, and run the manual regenerator in the "Report Recovery Center".
+
+
+2 Batch Complete Dialog
+-	Screen Type: Blocking Info Dialog.
+-	Message: `Manual batch extraction completed.`
+-	What it means: The entire selected batch pdf queue has finished processing and WQAP has written out all individual JSON extraction pdfs.
+
+
+3 Individual Report Extraction Failed Alert
+-	Screen Type: Red System Alert (Critical Exception banner).
+ 
+-	Message: `Backend pipeline crashed while processing <Pdfname>.pdf`
+-	Cause: Usually due to a PDF structure corruption, layout formatting anomaly (unexpected columns), scan quality issues (severe rotation), or OCR timeouts.
+-	Action:
+*	Click "Open Recovery Center" to navigate to the "Download Output" tab.
+*	Check the logs inside `processed_data/logs/processing_logs/` to see the traceback.
+*	Open and review the original PDF report to ensure it is not corrupt.
+
+
+4 Duplicate Pdf Detected Alert
+-	Screen Type: Amber System Alert (Warning banner).
+-	Message: `The uploaded pdf <Pdfname> has already been processed.`
+-	Cause: The pdf content matches a previously processed report (SHA-256 hash collision).
+-	Action: No action needed. The WQAP automatically skips ingestion of the redundant report and moves the pdf to `data/duplicate_pdfs/` or `data/duplicate_pdfs/partial_updates/`.
+
+
+================================================================================

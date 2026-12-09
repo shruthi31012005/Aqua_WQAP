@@ -1,0 +1,21 @@
+{
+  "digital_score_threshold": 2,
+  "scanned_score_threshold": 2,
+  "min_water_keywords_scanned": 2,
+  "min_water_keywords_digital": 3,
+  "fuzzy_match_cutoff": 0.80,
+  "water_keywords": [
+    "water analysis",
+    "sample id",
+    "ph",
+    "tds",
+    "chloride",
+    "hardness",
+    "turbidity",
+    "fluoride",
+    "laboratory",
+    "chemical analysis",
+    "water sample",
+    "report no"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "standard_reports_dir": "reports/master_reports",
+  "custom_reports_dir": "reports/custom_reports",
+  "master_report_path": "reports/master_reports/MasterWaterQualityReport.xlsx",
+  "process_array_path": "reports/pdf_metadata/Metadata.xlsx",
+  "performance_reports_dir": "reports/performance",
+  "pdf_performance_dir": "reports/performance/pdf_processing",
+  "batch_performance_dir": "reports/performance/batch_processing",
+  "garbage_collection_dir": "processed_data/garbage_collection"
+}

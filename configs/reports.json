@@ -1,0 +1,21 @@
+{
+  "master_report_columns": [
+    "file_name",
+    "received_date",
+    "received_time",
+    "collection_date",
+    "collection_time",
+    "sample_id",
+    "report_no",
+    "test_package_code"
+  ],
+  "sheet_names": {
+    "master": "Water Quality Master",
+    "validation": "Processing Validation"
+  },
+  "excel_styling": {
+    "header_color": "1B1D26",
+    "header_text_color": "FFFFFF",
+    "zebra_color": "F2F2F2"
+  }
+}

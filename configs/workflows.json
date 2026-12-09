@@ -1,0 +1,22 @@
+{
+  "allowed_categories": [
+    "water_report",
+    "word_pdf",
+    "water_report_pdf",
+    "wordpro_pdf"
+  ],
+  "default_pipeline": "digital_pipeline",
+  "digital_categories": [
+    "save_as_pdfs",
+    "excel_pdf",
+    "word_pdf",
+    "powerpoint_pdf",
+    "email_pdf",
+    "wordpro_pdf"
+  ],
+  "digital_pipeline": "digital_pipeline",
+  "scanned_categories": [
+    "print_to_pdfs"
+  ],
+  "scanned_pipeline": "scanned_pipeline"
+}

@@ -1,0 +1,40 @@
+{
+  "ocr_error_replacements": {
+    "electncal": "electrical",
+    "conductivlty": "conductivity",
+    "conductivty": "conductivity",
+    "turbidlty": "turbidity",
+    "fluonde": "fluoride",
+    "mangane5e": "manganese",
+    "sodlum": "sodium",
+    "lodour": "odour",
+    "ph at 25c": "ph",
+    "ph at 25 c": "ph",
+    "ph at 25*c": "ph",
+    "sulphates": "sulphate",
+    "tds": "total dissolved solids",
+    "tss": "total suspended solids",
+    "colour": "colour hazen units",
+    "true colour": "colour hazen units",
+    "electrical conductivity ec": "electrical conductivity",
+    "total hardness (th)": "total hardness",
+    "total iron": "iron"
+  },
+  "skip_parameters": [
+    "parameter",
+    "result",
+    "units",
+    "acceptable",
+    "permissible",
+    "water",
+    "health",
+    "electrolytes",
+    "chemical contaminants",
+    "bacteriological analysis",
+    "sl no",
+    "s no",
+    "sample",
+    "test",
+    "characteristics"
+  ]
+}

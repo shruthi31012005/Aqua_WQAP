@@ -1,0 +1,10 @@
+{
+    "batch_size": 10,
+    "max_workers": 2,
+    "ocr_threads": 4,
+    "timeout": 120,
+    "retry_count": 3,
+    "memory_threshold": 80,
+    "cpu_mode": "multiprocess",
+    "smart_resume_processing": true
+}

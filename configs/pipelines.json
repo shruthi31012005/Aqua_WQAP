@@ -1,0 +1,7 @@
+{
+  "ocr_cache_enabled": true,
+  "resize_fallback": true,
+  "run_garbage_collection": true,
+  "batch_size": 100,
+  "max_retries": 3
+}
