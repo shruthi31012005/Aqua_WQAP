@@ -522,7 +522,7 @@ AquaWQAP utilizes a local relational SQLite database located at `data/laboratory
 
 ### Database Schema Map
 
-```mermaid
+```
 erDiagram
     processing_history ||--o| report_metadata : "1-to-1"
     processing_history ||--o{ extracted_parameters : "1-to-many"
